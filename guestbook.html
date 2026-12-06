@@ -1810,6 +1810,36 @@
     .gb-msg-name.anon { color: var(--g-muted); }
     .gb-msg-date { font-size: .74rem; color: var(--g-muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
     .gb-msg-text { margin: 0; font-size: .95rem; line-height: 1.75; color: var(--g-text); white-space: pre-wrap; overflow-wrap: anywhere; }
+    .gb-msg-actions { display: flex; gap: .4rem; margin-top: .5rem; }
+    .gb-msg-actions[hidden] { display: none !important; }
+    .gb-act {
+      font-family: inherit; font-size: .74rem; font-weight: 700;
+      padding: .3rem .65rem; border-radius: 8px;
+      color: var(--g-muted); background: transparent;
+      border: 1px solid var(--g-border); cursor: pointer; transition: var(--transition);
+    }
+    .gb-act:hover:not(:disabled) { color: var(--g-accent); border-color: var(--g-accent); background: rgba(175, 208, 237, .1); }
+    .gb-act:disabled { opacity: .45; cursor: not-allowed; }
+    .gb-act.danger:hover:not(:disabled) { color: #F7A59D; border-color: #F7A59D; background: rgba(247, 165, 157, .1); }
+    .gb-act.save { color: #1F0C2E; background: linear-gradient(135deg, #AFD0ED 0%, #7FB1DC 100%); border-color: #AFD0ED; }
+    .gb-act.save:hover:not(:disabled) { color: #1F0C2E; filter: brightness(1.05); }
+    .gb-edit { display: grid; gap: .45rem; margin-top: .5rem; }
+    .gb-edit[hidden] { display: none !important; }
+    .gb-edit-area {
+      width: 100%; min-height: 84px; resize: vertical;
+      font-family: inherit; font-size: .92rem; line-height: 1.7;
+      color: var(--g-text); background: rgba(175, 208, 237, .07);
+      border: 1.5px solid var(--g-border); border-radius: 10px; padding: .6rem .8rem;
+    }
+    .gb-edit-area:focus { outline: none; border-color: var(--g-accent); box-shadow: 0 0 0 3px rgba(175, 208, 237, .18); }
+    .gb-edit-actions { display: flex; gap: .45rem; }
+    .gb-own-tag {
+      display: inline-block; margin-inline-start: .45rem;
+      font-size: .66rem; font-weight: 700; color: #8FE3BC;
+      border: 1px solid rgba(143, 227, 188, .45); border-radius: 999px;
+      padding: .02rem .45rem; vertical-align: middle;
+    }
+    .gb-note { margin: .75rem 0 0; font-size: .76rem; line-height: 1.6; color: var(--g-muted); }
     .gb-empty { margin: .85rem 0 0; padding: 1.1rem; text-align: center; font-size: .9rem; color: var(--g-muted); border: 1px dashed var(--g-border); border-radius: 14px; }
     .gb-wall[hidden], .gb-empty[hidden] { display: none !important; }
     #gbBack { margin-top: 18px; }
@@ -1913,6 +1943,7 @@
           </div>
           <div class="gb-wall" id="gbWall" aria-live="polite" hidden></div>
           <p class="gb-empty" id="gbEmpty" data-i18n="gbLoading">جارٍ تحميل الكلمات…</p>
+          <p class="gb-note" data-i18n="gbNote">تعديل أو حذف كلمتك متاح من نفس المتصفح اللي كتبت منه، لأن الحساب المجهول محفوظ في المتصفح ده.</p>
         </div>
 
         <a class="btn btn-secondary" id="gbBack" href="index.html">
@@ -1970,6 +2001,18 @@
         gbErrLoad: "تعذّر تحميل الكلمات الآن. تأكد من الإنترنت وأعد تحميل الصفحة.",
         gbErrPermission: "تعذّر إرسال الكلمة (صلاحيات غير كافية). راسل مسؤول الموقع.",
         gbErrGeneric: "حدث خطأ ولم تُرسل الكلمة. حاول مرة أخرى.",
+        gbEdit: "تعديل",
+        gbDelete: "حذف",
+        gbSave: "حفظ",
+        gbCancel: "إلغاء",
+        gbEditLabel: "عدّل كلمتك",
+        gbMine: "كلمتك",
+        gbConfirmDelete: "تحذف كلمتك؟ مش هينفع ترجعها.",
+        gbEdited: "تم تعديل كلمتك.",
+        gbDeleted: "تم حذف كلمتك.",
+        gbErrEdit: "تعذّر تعديل الكلمة. حاول مرة أخرى.",
+        gbErrDelete: "تعذّر حذف الكلمة. حاول مرة أخرى.",
+        gbNote: "تعديل أو حذف كلمتك متاح من نفس المتصفح اللي كتبت منه، لأن الحساب المجهول محفوظ في المتصفح ده.",
         gbBack: "رجوع للصفحة الرئيسية",
         footerText: "حالة الكُلى • تجربة توعية طبية تفاعلية"
       },
@@ -2008,6 +2051,18 @@
         gbErrLoad: "Could not load the messages. Check your connection and reload the page.",
         gbErrPermission: "The message could not be sent (permission denied). Ask the site owner.",
         gbErrGeneric: "Something went wrong and your message was not sent. Try again.",
+        gbEdit: "Edit",
+        gbDelete: "Delete",
+        gbSave: "Save",
+        gbCancel: "Cancel",
+        gbEditLabel: "Edit your message",
+        gbMine: "yours",
+        gbConfirmDelete: "Delete your message? This cannot be undone.",
+        gbEdited: "Your message was updated.",
+        gbDeleted: "Your message was deleted.",
+        gbErrEdit: "The message could not be updated. Try again.",
+        gbErrDelete: "The message could not be deleted. Try again.",
+        gbNote: "Editing or deleting your message works from the same browser you posted from, because the anonymous account lives in that browser.",
         gbBack: "BACK TO HOME",
         footerText: "KIDNEY CASE • Interactive Medical Awareness Experience"
       }
@@ -2017,7 +2072,7 @@
     var COOLDOWN_MS = 20000;
     var COOLDOWN_KEY = "kidneyCaseGuestbookLastPost";
 
-    var state = { lang: "ar", docs: [], wallReady: false };
+    var state = { lang: "ar", docs: [], wallReady: false, uid: "" };
 
     function $(id) { return document.getElementById(id); }
     var ta = $("gbText"), counter = $("gbCounter"), nameInput = $("gbName"),
@@ -2063,6 +2118,103 @@
       emptyEl.textContent = message;
     }
 
+    // Edit / delete controls, shown only on the visitor's own messages.
+    function buildOwnControls(entry, bodyEl) {
+      var wrap = document.createElement("div");
+
+      var actions = document.createElement("div");
+      actions.className = "gb-msg-actions";
+
+      var editBtn = document.createElement("button");
+      editBtn.type = "button";
+      editBtn.className = "gb-act";
+      editBtn.textContent = t("gbEdit");
+
+      var delBtn = document.createElement("button");
+      delBtn.type = "button";
+      delBtn.className = "gb-act danger";
+      delBtn.textContent = t("gbDelete");
+
+      actions.appendChild(editBtn);
+      actions.appendChild(delBtn);
+      wrap.appendChild(actions);
+
+      var editor = document.createElement("div");
+      editor.className = "gb-edit";
+      editor.hidden = true;
+
+      var area = document.createElement("textarea");
+      area.className = "gb-edit-area";
+      area.maxLength = MAX_CHARS;
+      area.dir = "auto";
+      area.setAttribute("aria-label", t("gbEditLabel"));
+
+      var bar = document.createElement("div");
+      bar.className = "gb-edit-actions";
+
+      var saveBtn = document.createElement("button");
+      saveBtn.type = "button";
+      saveBtn.className = "gb-act save";
+      saveBtn.textContent = t("gbSave");
+
+      var cancelBtn = document.createElement("button");
+      cancelBtn.type = "button";
+      cancelBtn.className = "gb-act";
+      cancelBtn.textContent = t("gbCancel");
+
+      bar.appendChild(saveBtn);
+      bar.appendChild(cancelBtn);
+      editor.appendChild(area);
+      editor.appendChild(bar);
+      wrap.appendChild(editor);
+
+      function closeEditor() {
+        editor.hidden = true;
+        bodyEl.hidden = false;
+        actions.hidden = false;
+      }
+
+      editBtn.addEventListener("click", function () {
+        area.value = entry.text || "";
+        editor.hidden = false;
+        bodyEl.hidden = true;
+        actions.hidden = true;
+        area.focus();
+      });
+
+      cancelBtn.addEventListener("click", closeEditor);
+
+      saveBtn.addEventListener("click", function () {
+        var next = (area.value || "").trim();
+        if (!next) { setStatus(t("gbErrEmpty"), "err"); area.focus(); return; }
+        if (next.length > MAX_CHARS) { setStatus(t("gbErrLong"), "err"); return; }
+        if (next === String(entry.text || "").trim()) { closeEditor(); return; }
+        if (!window.GB_FIREBASE || !window.GB_FIREBASE.update) { setStatus(t("gbErrEdit"), "err"); return; }
+        saveBtn.disabled = true;
+        window.GB_FIREBASE.update(entry.id, { text: next }).then(function () {
+          setStatus(t("gbEdited"), "ok");
+        }).catch(function (err) {
+          setStatus(t(err && err.gbKey ? err.gbKey : "gbErrEdit"), "err");
+        }).then(function () {
+          saveBtn.disabled = false;
+        });
+      });
+
+      delBtn.addEventListener("click", function () {
+        if (!window.confirm(t("gbConfirmDelete"))) return;
+        if (!window.GB_FIREBASE || !window.GB_FIREBASE.remove) { setStatus(t("gbErrDelete"), "err"); return; }
+        delBtn.disabled = true;
+        window.GB_FIREBASE.remove(entry.id).then(function () {
+          setStatus(t("gbDeleted"), "ok");
+        }).catch(function (err) {
+          setStatus(t(err && err.gbKey ? err.gbKey : "gbErrDelete"), "err");
+          delBtn.disabled = false;
+        });
+      });
+
+      return wrap;
+    }
+
     function renderWall(docs) {
       state.docs = Array.isArray(docs) ? docs : [];
       state.wallReady = true;
@@ -2081,8 +2233,9 @@
       countEl.textContent = t("gbCount").replace("{n}", fmtNum(state.docs.length));
 
       var frag = document.createDocumentFragment();
-      state.docs.forEach(function (doc) {
-        var signed = doc && doc.showName === true && typeof doc.name === "string" && doc.name.trim() !== "";
+      state.docs.forEach(function (entry) {
+        var signed = entry && entry.showName === true && typeof entry.name === "string" && entry.name.trim() !== "";
+        var own = !!(state.uid && entry && entry.uid === state.uid);
 
         var card = document.createElement("article");
         card.className = "gb-msg";
@@ -2092,21 +2245,28 @@
 
         var name = document.createElement("span");
         name.className = "gb-msg-name" + (signed ? "" : " anon");
-        name.textContent = signed ? doc.name.trim() : t("gbAnon");
+        name.textContent = signed ? entry.name.trim() : t("gbAnon");
+        if (own) {
+          var mine = document.createElement("span");
+          mine.className = "gb-own-tag";
+          mine.textContent = t("gbMine");
+          name.appendChild(mine);
+        }
 
         var when = document.createElement("time");
         when.className = "gb-msg-date";
-        when.textContent = fmtDate(doc && doc.createdAt);
+        when.textContent = fmtDate(entry && entry.createdAt);
 
         var body = document.createElement("p");
         body.className = "gb-msg-text";
         body.dir = "auto";
-        body.textContent = doc && typeof doc.text === "string" ? doc.text : "";
+        body.textContent = entry && typeof entry.text === "string" ? entry.text : "";
 
         head.appendChild(name);
         head.appendChild(when);
         card.appendChild(head);
         card.appendChild(body);
+        if (own) card.appendChild(buildOwnControls(entry, body));
         frag.appendChild(card);
       });
       wallEl.appendChild(frag);
@@ -2231,7 +2391,11 @@
       lang: function () { return state.lang; },
       setStatus: setStatus,
       setWallError: setWallError,
-      renderWall: renderWall
+      renderWall: renderWall,
+      setUid: function (uid) {
+        state.uid = uid || "";
+        if (state.docs.length) renderWall(state.docs);
+      }
     };
 
     applyLanguage(initialLanguage());
@@ -2270,7 +2434,7 @@
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
     import { getAuth, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
-    import { getFirestore, collection, addDoc, query, orderBy, limit, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
+    import { getFirestore, collection, doc, addDoc, updateDoc, deleteDoc, query, orderBy, limit, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
 
     /* ==========================================================================
        >>> PASTE YOUR FIREBASE CONFIG HERE (Firebase console > Project settings >
@@ -2307,7 +2471,9 @@
       const auth = getAuth(app);
 
       onAuthStateChanged(auth, (user) => {
-        if (!user) {
+        if (user) {
+          window.GB.setUid(user.uid);
+        } else {
           signInAnonymously(auth).catch((err) => {
             window.GB.setStatus(window.GB.t(explain(err)), "err");
           });
@@ -2322,12 +2488,14 @@
 
       onSnapshot(wallQuery, (snapshot) => {
         const messages = [];
-        snapshot.forEach((doc) => {
-          const data = doc.data() || {};
+        snapshot.forEach((item) => {
+          const data = item.data() || {};
           messages.push({
+            id: item.id,
             text: data.text,
             name: data.name,
             showName: data.showName,
+            uid: data.uid,
             createdAt: data.createdAt
           });
         });
@@ -2337,17 +2505,32 @@
         window.GB.setWallError(window.GB.t(key === "gbErrGeneric" ? "gbErrLoad" : key));
       });
 
+      function tag(err) {
+        err.gbKey = explain(err);
+        throw err;
+      }
+
       window.GB_FIREBASE = {
         send: function (entry) {
+          const user = auth.currentUser;
+          if (!user) {
+            const err = new Error("not signed in");
+            err.gbKey = "gbErrAnonOff";
+            return Promise.reject(err);
+          }
           return addDoc(collection(db, "guestbook"), {
             text: entry.text,
             name: entry.name,
             showName: entry.showName,
+            uid: user.uid,
             createdAt: serverTimestamp()
-          }).catch(function (err) {
-            err.gbKey = explain(err);
-            throw err;
-          });
+          }).catch(tag);
+        },
+        update: function (id, patch) {
+          return updateDoc(doc(db, "guestbook", id), patch).catch(tag);
+        },
+        remove: function (id) {
+          return deleteDoc(doc(db, "guestbook", id)).catch(tag);
         }
       };
       window.GB_BOOTED = true;
