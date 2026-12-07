@@ -1967,6 +1967,15 @@
           <span data-i18n="guestbookBtn">GUESTBOOK</span>
         </button>
 
+        <a class="btn btn-secondary" id="posterBtn" href="poster.jpg" target="_blank" rel="noopener noreferrer" style="margin-top:12px;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+            <circle cx="8.5" cy="8.5" r="1.5"></circle>
+            <polyline points="21 15 16 10 5 21"></polyline>
+          </svg>
+          <span data-i18n="posterBtn">POSTER</span>
+        </a>
+
         <div class="designers-block" dir="ltr">
           <p class="supervisor-line" dir="auto"><span data-i18n="supervisorLabel">Supervisor</span>: <span dir="ltr" class="supervisor-name">Dr. Hanan Abd Elgawad</span></p>
           <h3 class="designers-title" data-i18n="designedBy">Design team</h3>
@@ -2398,7 +2407,23 @@
               <a class="ref-link" href="https://doi.org/10.2337/dc23-S011" target="_blank" rel="noopener noreferrer" dir="ltr"><span>ElSayed et al. 2023: ADA Standards of Care, Section 11</span><span aria-hidden="true"> ↗</span></a>
               <a class="ref-link" href="https://doi.org/10.1016/j.kint.2022.06.008" target="_blank" rel="noopener noreferrer" dir="ltr"><span>KDIGO 2022 Diabetes in CKD guideline</span><span aria-hidden="true"> ↗</span></a>
             </li>
+            <li>
+              <div class="ref-topic" data-i18n="refTopic9"></div>
+              <a class="ref-link" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9870667" target="_blank" rel="noopener noreferrer" dir="ltr"><span>de Boer et al. 2022: ADA/KDIGO consensus report on diabetes in CKD (PMC)</span><span aria-hidden="true"> ↗</span></a>
+              <a class="ref-link" href="https://www.merckmanuals.com/professional/nephrology/glomerular-disorders/diabetic-nephropathy" target="_blank" rel="noopener noreferrer" dir="ltr"><span>Merck Manual Professional: Diabetic Nephropathy</span><span aria-hidden="true"> ↗</span></a>
+              <a class="ref-link" href="https://www.ncbi.nlm.nih.gov/books/NBK534200/" target="_blank" rel="noopener noreferrer" dir="ltr"><span>StatPearls: Diabetic Nephropathy</span><span aria-hidden="true"> ↗</span></a>
+            </li>
           </ul>
+
+          <a class="btn btn-primary" id="dataGuideBtn" href="DKD-Poster-Data-Guide.pdf" target="_blank" rel="noopener noreferrer" style="margin-top:18px;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="12" y1="12" x2="12" y2="18"></line>
+              <polyline points="9 15 12 18 15 15"></polyline>
+            </svg>
+            <span data-i18n="dataGuideBtn">DATA GUIDE (PDF)</span>
+          </a>
 
           <button type="button" class="btn btn-primary" id="refsBackBtn" style="margin-top:18px;">
             <span data-i18n="refsBackBtn">BACK TO HOME</span>
@@ -2528,6 +2553,8 @@
         restartBtn: "RESTART EXPERIENCE",
         openRefsBtn: "REFERENCES",
         guestbookBtn: "GUESTBOOK",
+        posterBtn: "POSTER",
+        dataGuideBtn: "DATA GUIDE (PDF)",
         refsBackBtn: "BACK TO HOME",
         designedBy: "Design team",
         supervisorLabel: "Supervisor",
@@ -2540,6 +2567,7 @@
         refTopic6: "6. Age, Sex and Region",
         refTopic7: "7. Prevention",
         refTopic8: "8. Treatment",
+        refTopic9: "9. Clinical Picture",
         disclaimerLabel: "Medical Disclaimer:",
         disclaimerText: "This interactive experience presents a fictional patient case designed solely for medical education and awareness at a scientific event. It does not provide medical advice, diagnosis, or treatment. Clinical decisions and laboratory tests must always be interpreted by a qualified healthcare professional.",
         footerText: "KIDNEY CASE • Interactive Medical Awareness Experience"
@@ -2622,6 +2650,8 @@
         restartBtn: "إعادة التجربة",
         openRefsBtn: "المراجع",
         guestbookBtn: "دفتر الذكريات",
+        posterBtn: "البوستر",
+        dataGuideBtn: "دليل البيانات (PDF)",
         refsBackBtn: "العودة للرئيسية",
         designedBy: "فريق التصميم",
         supervisorLabel: "إشراف",
@@ -2634,6 +2664,7 @@
         refTopic6: "٦. العمر والجنس والمنطقة",
         refTopic7: "٧. الوقاية",
         refTopic8: "٨. العلاج",
+        refTopic9: "٩. الصورة السريرية",
         disclaimerLabel: "إخلاء مسؤولية طبي:",
         disclaimerText: "تقدم هذه التجربة التفاعلية حالة مريض افتراضية أُعدّت لأغراض التعليم الطبي والتوعية الصحية خلال فعالية علمية فقط، ولا تُعد استشارة طبية أو تشخيصاً أو علاجاً. يجب دائماً تفسير الفحوصات المخبرية واتخاذ القرارات السريرية بواسطة طبيب مختص.",
         footerText: "حالة الكُلى • تجربة توعية طبية تفاعلية"
